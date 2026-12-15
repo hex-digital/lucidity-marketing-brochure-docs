@@ -13,7 +13,9 @@ export async function GET() {
 
   const body = buildSitemapIndex([
     `${origin}/sitemap-web.xml`,
-    `${origin}${zoneUrl('docs', '/sitemap.xml')}`,
+    // zoneUrl returns an absolute URL (NEXT_PUBLIC_DOCS_URL is a full URL),
+    // so prefixing the origin wrote it twice and hid the docs from crawlers.
+    zoneUrl('docs', '/sitemap.xml'),
   ]);
 
   return xmlResponse(body);
